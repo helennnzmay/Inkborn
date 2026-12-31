@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>墨诀 · 结印问道</title>
+  <meta name="description" content="水墨仙侠结印游戏：以镜头观手，掐诀成术，连印破魇。含心法教习与无相机键控演印。" />
+  <meta name="theme-color" content="#efe6d3" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%239d2c22'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' fill='%23f2e8d5' font-family='serif'%3E墨%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="n" seed="7"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/></filter>
+  </svg>
+
+  <div id="grain" aria-hidden="true"></div>
+
+  <div class="credit" aria-label="Made by Helen Zhou">
+    <span class="credit-seal">周</span>
+    <span class="credit-text">MADE BY<br>HELEN ZHOU</span>
+  </div>
+
+  <main>
+    <!-- ───────────── 山门 · 标题 ───────────── -->
+    <section id="screen-title" class="screen screen-title is-active">
+      <canvas id="title-canvas"></canvas>
+      <div class="title-inner">
+        <header class="title-mast">
+          <p class="title-eyebrow">INK SEALS · 仙侠结印</p>
+          <h1 class="title-name" aria-label="墨诀"><span>墨</span><span>诀</span></h1>
+          <p class="title-sub">以手为符　以印为咒</p>
+        </header>
+        <div class="title-poem" aria-hidden="true">
+          <p>墨染仙山</p>
+          <p>魇由心生</p>
+          <p>结印问道</p>
+          <p>万法归心</p>
+        </div>
+        <nav class="title-menu">
+          <button class="btn btn-primary" data-act="story">
+            <span>入世问道</span><em>THE STORY</em>
+          </button>
+          <button class="btn" data-act="guide">
+            <span>参悟心法</span><em>LEARN THE SEALS</em>
+          </button>
+          <button class="title-arcade" data-act="play">
+            <span>试剑台 · 无尽魇潮</span><em>ENDLESS TRIAL</em>
+          </button>
+        </nav>
+        <p class="title-note">剧情修行与斗法皆需结印 · 无相机者可以键盘演印</p>
+      </div>
+      <div class="title-seal" aria-hidden="true">问<br>道</div>
+    </section>
+
+    <!-- ───────────── 心法 · 教习 ───────────── -->
+    <section id="screen-guide" class="screen screen-guide">
+      <div class="guide-bar">
+        <button class="link-btn" data-act="home">← 归山</button>
+        <h2 class="guide-title">心法 · 结印要旨</h2>
+        <button class="link-btn" data-act="story">入世问道 →</button>
+      </div>
+
+      <div class="guide-scroll" id="guide-scroll">
+        <section class="guide-section">
+          <p class="section-kicker">卷一</p>
+          <h3>三步成术</h3>
+          <ol class="rules">
+            <li>
+              <span class="rule-no">壹</span>
+              <div><h4>结印</h4><p>结出双手印式（兰花印单手），正对镜头，持印约半息，待红印落定。</p></div>
+            </li>
+            <li>
+              <span class="rule-no">贰</span>
+              <div><h4>连印</h4><p>一印既定，四息之内接下一印。同印连出，须略松其掌，再结此印。</p></div>
+            </li>
+            <li>
+              <span class="rule-no">叁</span>
+              <div><h4>成术</h4><p>印序合于术式，术法自出；印序有误，印路自新，不必慌乱。</p></div>
+            </li>
+          </ol>
+        </section>
+
+        <section class="guide-section">
+          <p class="section-kicker">卷二</p>
+          <h3>四印试演</h3>
+          <p class="section-lede">凝神结印，让灵目识得掌势。四印既通，方可连印成术。</p>
+          <div class="seal-grid" id="seal-grid"></div>
+          <p class="seal-origin-note">四印三道一佛：剑诀、五雷诀、掐午诀出自道门；莲花印取佛门莲华合掌，剧中为玄鹤残卷所录的客印。道门多称“掐诀”，佛门多称“手印”，本作统称“印”。</p>
+
+          <div class="practice" id="practice">
+            <div class="practice-stage" id="practice-stage">
+              <video id="guide-video" playsinline muted autoplay></video>
+              <img id="practice-art" src="assets/guide/seal-sword-v2.jpg" alt="剑诀示范" />
+              <canvas id="guide-canvas"></canvas>
+              <div class="practice-plate">
+                <span class="practice-char" id="practice-char">剑</span>
+                <span class="practice-name" id="practice-name">剑诀</span>
+              </div>
+              <button class="btn btn-camera" id="btn-guide-cam"><span>开启灵目 · 试印</span></button>
+              <div class="practice-stamp" id="practice-stamp">悟</div>
+              <p class="practice-status" id="practice-status">灵目未开 · 可先读印谱</p>
+            </div>
+            <div class="practice-side">
+              <div class="practice-switch" id="practice-switch"></div>
+              <div class="practice-detail" id="practice-detail"></div>
+              <div class="live-line">灵目所见 <strong id="guide-live">—</strong></div>
+              <button class="link-btn" id="btn-guide-keyboard">以键代印（无相机）</button>
+              <p class="fine">影像仅在本机解析，不会上传。</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="guide-section">
+          <p class="section-kicker">卷三</p>
+          <h3>连印成术</h3>
+          <p class="section-lede">术有定式，印有先后。循印连掐，四息不断，则术成。可在下方逐式演练。</p>
+          <div class="spell-list" id="spell-list"></div>
+          <div class="trial-box" id="trial-box" hidden>
+            <div class="trial-head">
+              <span class="trial-title" id="trial-title"></span>
+              <button class="link-btn" id="btn-trial-close">收功</button>
+            </div>
+            <p class="trial-hint" id="trial-hint"></p>
+            <div class="trial-seq" id="trial-seq"></div>
+            <div class="trial-actions">
+              <button class="link-btn" id="btn-trial-cam" hidden>开启灵目</button>
+              <span class="trial-live">灵目所见 <strong id="trial-live">—</strong></span>
+            </div>
+            <div class="trial-stamp" id="trial-stamp">成</div>
+          </div>
+        </section>
+
+        <section class="guide-section guide-notes">
+          <h3>印源小记</h3>
+          <p>网传“施依印”是佛教的皈依印、护法印；九字真言虽出《抱朴子》，今日流行的手印多经密教、修验道演绎。二者均不混入本作道门四印，免得佛道印义两失。</p>
+          <p class="fine">本作以“道门三印 + 佛门客印”立四印：剑诀、五雷诀、掐午诀取道门法脉；莲花印只借莲华合掌的护心之意，不涉宗教仪轨。</p>
+        </section>
+
+        <section class="guide-section guide-notes">
+          <h3>无相机 · 键盘演印</h3>
+          <p>以键代掌：<kbd>1</kbd> 剑诀　<kbd>2</kbd> 五雷诀　<kbd>3</kbd> 兰花印　<kbd>4</kbd> 莲花印。连按即成连印，术中亦可键控。</p>
+          <p class="fine">建议使用新版 Chrome / Edge / Safari，光线明亮，掌面正对镜头，手离镜头一臂之遥。</p>
+        </section>
+        <footer class="guide-foot">心正则印正　印正则术成</footer>
+      </div>
+    </section>
+
+    <!-- ───────────── 入世 · 文游 ───────────── -->
+    <section id="screen-story" class="screen screen-story">
+      <div class="story-bg" aria-hidden="true">
+        <img class="story-bg-layer" id="story-bg-a" alt="" />
+        <img class="story-bg-layer" id="story-bg-b" alt="" />
+        <div class="story-veil"></div>
+      </div>
+
+      <header class="story-bar">
+        <button class="link-btn story-home" data-act="home">← 归山</button>
+        <div class="story-chapter">
+          <span id="story-ch-no">序</span>
+          <strong id="story-ch-name">山门</strong>
+          <em id="story-ch-sub">雨落青岚</em>
+        </div>
+        <div class="story-actions">
+          <button class="chip-btn" id="btn-story-status" title="道牒" aria-label="道牒">牒</button>
+          <button class="chip-btn" id="btn-story-save" title="存档" aria-label="存档">录</button>
+          <button class="chip-btn" id="btn-story-load" title="读档" aria-label="读档">读</button>
+        </div>
+      </header>
+
+      <div class="story-stats" aria-live="polite">
+        <div class="story-stat"><span>境界</span><strong id="story-realm">炼气一层</strong></div>
+        <div class="story-stat story-stat-dao">
+          <span>道心</span><strong id="story-dao">中庸无执</strong>
+          <i id="story-dao-bar"><b></b></i>
+        </div>
+        <div class="story-stat"><span>灵石</span><strong id="story-stones">0</strong></div>
+      </div>
+
+      <div class="story-place" id="story-place">青岚宗 · 山门</div>
+      <div class="story-end-mark" aria-hidden="true">入<br>世</div>
+      <div class="toast" id="story-toast" role="status"></div>
+
+      <div class="story-bottom">
+        <div class="story-choices" id="story-choices"></div>
+        <div class="story-dialogue" id="story-dialogue">
+          <div class="story-speaker" id="story-speaker">旁白</div>
+          <p class="story-text" id="story-text"></p>
+          <button class="story-next" id="story-next" aria-label="继续"><span id="story-next-label">继续</span> <span>›</span></button>
+          <div class="story-hint">点击经文继续 · 选择你的心念</div>
+        </div>
+      </div>
+
+      <!-- 开卷 -->
+      <div class="story-start" id="story-start" hidden>
+        <div class="story-start-inner">
+          <p class="section-kicker">墨诀 · 穿越文游</p>
+          <h2>入世</h2>
+          <p class="story-start-lede">夜读入书，墨海无涯。<br />一双手，四道印，八种归途。</p>
+          <div class="story-start-actions">
+            <button class="btn btn-primary" id="btn-story-continue"><span>继续前缘</span><em>CONTINUE</em></button>
+            <button class="btn" id="btn-story-new"><span>新的轮回</span><em>NEW LIFE</em></button>
+            <button class="btn btn-ghost" id="btn-story-load-start"><span>读取存档</span><em>LOAD</em></button>
+          </div>
+          <p class="story-start-meta" id="story-start-meta">尚无前缘</p>
+          <p class="story-endings-count" id="story-endings-count"></p>
+          <button class="link-btn story-start-home" data-act="home">← 归山</button>
+        </div>
+        <div class="story-start-seal" aria-hidden="true">问<br>道</div>
+      </div>
+
+      <!-- 修行 -->
+      <div class="story-practice" id="story-practice" hidden>
+        <div class="sp-card">
+          <header class="sp-head">
+            <div>
+              <p class="panel-kicker">修行</p>
+              <h3 id="sp-title">剑诀</h3>
+            </div>
+            <span class="sp-roman" id="sp-roman">SWORD MUDRA</span>
+            <button class="modal-x" id="btn-sp-close" aria-label="暂止修行">×</button>
+          </header>
+          <p class="sp-hint" id="sp-hint"></p>
+          <div class="sp-stage" id="sp-stage">
+            <video id="story-video" playsinline muted autoplay></video>
+            <img id="sp-art" src="assets/guide/seal-sword-v2.jpg" alt="结印示范" />
+            <canvas id="story-canvas"></canvas>
+            <div class="sp-char" id="sp-char">剑</div>
+            <div class="sp-target" id="sp-target">灵目未开 · 可按键演印</div>
+            <button class="btn btn-camera" id="btn-sp-cam"><span>开启灵目</span></button>
+            <div class="sp-stamp" id="sp-stamp">悟</div>
+          </div>
+          <div class="sp-seq" id="sp-seq"></div>
+          <div class="sp-actions">
+            <button class="link-btn" id="btn-sp-key">以键代印 · 1 剑 2 雷 3 兰 4 莲</button>
+            <button class="link-btn" id="btn-sp-later">暂止修行</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 存档 / 读档 -->
+      <div class="story-modal" id="story-save-modal" hidden>
+        <div class="modal-veil" data-close="save"></div>
+        <div class="save-panel">
+          <header class="modal-head">
+            <div>
+              <p class="panel-kicker">洞府</p>
+              <h3 id="save-title">存档</h3>
+            </div>
+            <div class="save-tabs">
+              <button id="save-mode-save" class="on">存档</button>
+              <button id="save-mode-load">读档</button>
+            </div>
+            <button class="modal-x" data-close="save" aria-label="关闭">×</button>
+          </header>
+          <div class="save-slots" id="save-slots"></div>
+          <footer class="modal-foot">
+            <span>自动存档逐节更新 · 手动存档十三处</span>
+            <div class="save-foot-actions">
+              <span class="save-scroll-note">上下翻阅</span>
+              <button class="save-nav" id="btn-save-up" type="button" aria-label="上翻存档">↑</button>
+              <button class="save-nav" id="btn-save-down" type="button" aria-label="下翻存档">↓</button>
+              <button class="link-btn" data-close="save">合卷</button>
+            </div>
+          </footer>
+        </div>
+      </div>
+
+      <!-- 山门问名 -->
+      <div class="story-modal" id="story-name-modal" hidden>
+        <div class="modal-veil"></div>
+        <form class="name-panel" id="story-name-form" novalidate>
+          <p class="panel-kicker">山门 · 问名</p>
+          <h3>你叫什么名字？</h3>
+          <p class="name-lede">玄微真人垂眼看着你。山风从袖口穿过去，像翻过一页纸。</p>
+          <label class="name-field" for="story-name-input">
+            <span>此世之名</span>
+            <input id="story-name-input" name="story-name" type="text" maxlength="8"
+              autocomplete="off" spellcheck="false" placeholder="墨生" />
+            <em id="story-name-count">0 / 8</em>
+          </label>
+          <p class="name-error" id="story-name-error" role="alert"></p>
+          <div class="name-actions">
+            <button class="btn btn-primary" type="submit"><span>落名</span><em>ENTER</em></button>
+            <button class="link-btn" id="btn-name-default" type="button">仍用旧名「墨生」</button>
+          </div>
+          <p class="name-note">此名会写进道牒、剧情与存档。</p>
+        </form>
+      </div>
+
+      <!-- 道牒 · 人物 -->
+      <div class="story-modal" id="story-status-modal" hidden>
+        <div class="modal-veil" data-close="status"></div>
+        <aside class="profile-panel">
+          <button class="modal-x" data-close="status" aria-label="关闭">×</button>
+          <header class="profile-head">
+            <div>
+              <p class="panel-kicker">道牒 · 人物</p>
+              <h3 id="st-name">墨生</h3>
+            </div>
+            <p class="st-sub" id="st-realm">炼气一层</p>
+          </header>
+          <div class="profile-main">
+            <figure class="profile-stage">
+              <img id="profile-art" src="assets/story/profile-1.jpg" alt="修行背影" />
+              <span class="profile-rank" id="profile-rank">炼</span>
+              <figcaption>
+                <span class="profile-stage-label" id="profile-stage-label">青布练功服 · 初入山门</span>
+                <div class="profile-chapter" id="profile-chapter">序 · 夜读</div>
+                <div class="profile-progress">
+                  <span>修行进度</span>
+                  <strong id="profile-progress-text">0 / 12</strong>
+                  <i><b id="profile-progress-bar"></b></i>
+                </div>
+              </figcaption>
+            </figure>
+            <div class="profile-side">
+              <div class="profile-tabs" role="tablist">
+                <button type="button" data-ptab="stats" class="on">属性</button>
+                <button type="button" data-ptab="bond">好感</button>
+                <button type="button" data-ptab="settings">设置</button>
+              </div>
+              <div class="profile-tab" data-ppanel="stats">
+                <div class="st-dao-line"><span id="st-dao">中庸无执</span><i><b></b></i></div>
+                <dl class="st-grid">
+                  <div><dt>修为</dt><dd id="st-cult">0</dd></div>
+                  <div><dt>宗门声望</dt><dd id="st-rep">0</dd></div>
+                  <div><dt>灵石</dt><dd id="st-stones">0</dd></div>
+                </dl>
+                <h4>所习印法</h4>
+                <div class="st-seals" id="st-seals"></div>
+                <h4>行囊</h4>
+                <div class="st-tags" id="st-items"></div>
+                <h4>心念</h4>
+                <div class="st-tags" id="st-flags"></div>
+              </div>
+              <div class="profile-tab" data-ppanel="bond" hidden>
+                <div class="st-bonds" id="st-bonds"></div>
+                <p class="profile-note">好感因你的言语与同行而生。有些人在书里，本不该与你相识。</p>
+              </div>
+              <div class="profile-tab" data-ppanel="settings" hidden>
+                <div class="setting-row">
+                  <div><strong>音乐</strong><span>山雨与琴音</span></div>
+                  <button class="toggle" id="set-music" type="button" aria-pressed="true">开</button>
+                </div>
+                <div class="setting-row">
+                  <div><strong>音效</strong><span>印诀与惊雷</span></div>
+                  <button class="toggle" id="set-sfx" type="button" aria-pressed="true">开</button>
+                </div>
+                <div class="setting-row">
+                  <div><strong>总声</strong><span>一键静音</span></div>
+                  <button class="toggle" id="set-sound" type="button" aria-pressed="true">开</button>
+                </div>
+                <div class="profile-actions">
+                  <button class="btn btn-primary" id="btn-profile-save" type="button"><span>存档</span><em>SAVE</em></button>
+                  <button class="btn" id="btn-profile-load" type="button"><span>读档</span><em>LOAD</em></button>
+                </div>
+                <button class="link-btn st-reset" id="btn-st-reset" type="button">重启此世</button>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- 结局 -->
+      <div class="story-ending" id="story-ending" hidden>
+        <img class="ending-bg" id="ending-bg" alt="" />
+        <div class="ending-inner">
+          <p class="section-kicker">终章 · <span id="ed-roman">THE END</span></p>
+          <div class="ending-seal" id="ed-char">正</div>
+          <h2 id="ed-title">浩然 · 青岚剑仙</h2>
+          <p class="ending-sub" id="ed-sub">以手为符，以印为咒</p>
+          <div class="ending-pages" id="ed-pages"></div>
+          <dl class="ending-stats">
+            <div><dt>境界</dt><dd id="ed-realm">炼气一层</dd></div>
+            <div><dt>道心</dt><dd id="ed-dao">中庸无执</dd></div>
+            <div><dt>灵石</dt><dd id="ed-stones">0</dd></div>
+            <div><dt>结局</dt><dd id="ed-count">1 / 7</dd></div>
+          </dl>
+          <div class="ending-actions">
+            <button class="btn btn-primary" id="btn-ending-new"><span>再入轮回</span><em>AGAIN</em></button>
+            <button class="btn" id="btn-ending-load"><span>读取存档</span><em>LOAD</em></button>
+            <button class="btn btn-ghost" data-act="home"><span>归山</span><em>RETURN</em></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── 入世 · 游戏 ───────────── -->
+    <section id="screen-game" class="screen screen-game">
+      <video id="cam" playsinline muted autoplay></video>
+      <div class="cam-wash" aria-hidden="true"></div>
+      <canvas id="game-canvas"></canvas>
+
+      <div class="hud hud-tl">
+        <div class="stat"><span class="stat-label" id="hud-score-label">道行</span><span class="stat-value" id="hud-score">0</span></div>
+        <div class="stat"><span class="stat-label" id="hud-wave-label">劫数</span><span class="stat-value" id="hud-wave">一</span></div>
+      </div>
+
+      <div class="hud hud-tr">
+        <div class="hearts" id="hud-hearts" aria-label="道心"></div>
+        <div class="hud-btns">
+          <button id="btn-sound" class="chip-btn" title="音声" aria-label="音声">音</button>
+          <button id="btn-pause" class="chip-btn" title="暂止" aria-label="暂止">止</button>
+        </div>
+      </div>
+
+      <div id="live-seal" class="live-chip"><i></i><span>所结 · 未见手印</span></div>
+
+      <div id="battle-objective" class="battle-objective" hidden>
+        <span id="bo-title">宗门大比</span>
+        <strong id="bo-progress">0 / 3</strong>
+      </div>
+
+      <div id="spells-rail" class="spells-rail" aria-label="术式图"></div>
+
+      <div class="combo-dock" id="combo-dock">
+        <div class="combo-slots" id="combo-slots"></div>
+        <div class="combo-bar"><i id="combo-timer"></i></div>
+      </div>
+
+      <div id="toast" class="toast" role="status"></div>
+
+      <div id="spell-flash" class="spell-flash" aria-hidden="true">
+        <div class="sf-name"></div>
+        <div class="sf-line"></div>
+      </div>
+
+      <div id="countdown" class="countdown" aria-hidden="true"><span></span></div>
+
+      <div id="battle-result" class="battle-result" aria-hidden="true">
+        <span id="battle-result-char">胜</span>
+      </div>
+
+      <div class="overlay" id="perm-overlay">
+        <div class="panel perm-panel">
+          <p class="panel-kicker">灵目</p>
+          <h3>结印须以掌示镜</h3>
+          <p>开启相机，于镜头前结出印式。影像只在本机解析，绝不外传。</p>
+          <div class="perm-actions">
+            <button class="btn btn-primary" id="btn-enable-cam"><span>开启灵目</span><em>ALLOW CAMERA</em></button>
+            <button class="btn btn-ghost" id="btn-keyboard"><span>以键代印</span><em>KEYBOARD</em></button>
+          </div>
+          <p class="fine" id="perm-status">相机未开 · 亦可以键盘演印</p>
+        </div>
+      </div>
+
+      <div class="overlay" id="pause-overlay">
+        <div class="panel pause-panel">
+          <p class="panel-kicker">暂止</p>
+          <h3>山静魇息</h3>
+          <p>道心暂歇，印法不乱。</p>
+          <div class="pause-actions">
+            <button class="btn btn-primary" id="btn-resume"><span>继续</span><em>RESUME</em></button>
+            <button class="btn btn-ghost" data-act="home" id="btn-pause-home"><span>归山</span><em>RETURN</em></button>
+          </div>
+          <button class="link-btn" id="btn-pause-keyboard">以键代印：关</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── 劫后余录 ───────────── -->
+    <section id="screen-over" class="screen screen-over">
+      <canvas id="over-canvas"></canvas>
+      <div class="over-inner">
+        <p class="section-kicker">劫后</p>
+        <h2 class="over-title">劫后余录</h2>
+        <p class="over-flavor" id="over-flavor">魇退山静，道心未凉。</p>
+        <dl class="over-stats">
+          <div><dt>道行</dt><dd id="over-score">0</dd></div>
+          <div><dt>最高</dt><dd id="over-best">0</dd></div>
+          <div><dt>重劫</dt><dd id="over-wave">一</dd></div>
+          <div><dt>破魇</dt><dd id="over-kills">0</dd></div>
+        </dl>
+        <div class="over-actions">
+          <button class="btn btn-primary" data-act="replay"><span>再入定</span><em>AGAIN</em></button>
+          <button class="btn" data-act="home"><span>归山</span><em>RETURN</em></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
